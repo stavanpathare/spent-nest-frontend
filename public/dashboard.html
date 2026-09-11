@@ -44,6 +44,34 @@
     </header>
     <h1>Welcome back 👋</h1>
 
+    <div id="budgetTransferModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="budgetTransferTitle" aria-hidden="true">
+      <div class="modal-content card budget-transfer-modal">
+        <button type="button" class="modal-close" onclick="closeBudgetTransferModal()" aria-label="Close move budget dialog">&times;</button>
+        <h3 id="budgetTransferTitle">Move Remaining Budget</h3>
+        <p class="modal-subtitle">Reallocate unused budget</p>
+        <form id="budgetTransferForm">
+          <div class="transfer-source">
+            <span class="transfer-label">From</span>
+            <strong id="transferSourceCategory"></strong>
+            <span id="transferSourceAvailable" class="transfer-muted"></span>
+          </div>
+          <label for="transferAmount">Amount</label>
+          <div class="transfer-amount-row">
+            <input type="number" id="transferAmount" min="0.01" step="0.01" required />
+            <button type="button" class="secondary-action" onclick="useAllTransferAmount()">Use all</button>
+          </div>
+          <small id="transferAmountError" class="transfer-error" role="alert"></small>
+          <label for="transferDestination">Move to</label>
+          <select id="transferDestination" required></select>
+          <div id="transferPreview" class="transfer-preview" aria-live="polite"></div>
+          <div class="modal-actions">
+            <button type="button" class="secondary-action" onclick="closeBudgetTransferModal()">Cancel</button>
+            <button type="submit" id="transferSubmitButton">Move Budget</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- ===== Main Container ===== -->
     <div class="container">
 
@@ -90,6 +118,10 @@
       <div class="card">
         <h2>Remaining Budgets</h2>
         <div id="remainingByCategory"></div>
+        <div class="budget-history">
+          <h3>Budget Activity</h3>
+          <div id="budgetTransferHistory"></div>
+        </div>
       </div>
 
       <!-- ===== Expenses List ===== -->

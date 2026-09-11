@@ -299,6 +299,32 @@ input {
     color: #fff;
 }
 
+.remaining-budget-item {
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.budget-transfer-button, .secondary-action {
+  background: rgba(56, 189, 248, .16);
+  border: 1px solid rgba(56, 189, 248, .4);
+  color: #e0f2fe;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 8px 10px;
+  width: auto;
+}
+
+.budget-transfer-button:hover, .secondary-action:hover { background: rgba(56, 189, 248, .28); }
+.budget-transfer-button:disabled { cursor: wait; opacity: .65; }
+.budget-history { border-top: 1px solid rgba(255,255,255,.1); margin-top: 18px; padding-top: 12px; }
+.budget-history h3 { font-size: 15px; margin: 0 0 8px; }
+.budget-history-item { display: grid; gap: 2px; padding: 9px 0; }
+.budget-history-item span, .budget-history-item small, .transfer-muted { color: rgba(255,255,255,.7); font-size: 12px; }
+
 
 /* =====================
    DUE MODAL
@@ -327,6 +353,19 @@ input {
   margin-bottom: 12px;
   text-align: center;
 }
+
+.budget-transfer-modal { max-height: calc(100vh - 32px); overflow-y: auto; position: relative; }
+.modal-close { background: transparent; border: 0; color: #fff; cursor: pointer; font-size: 26px; line-height: 1; padding: 2px 8px; position: absolute; right: 10px; top: 8px; width: auto; }
+.modal-subtitle { color: rgba(255,255,255,.7); font-size: 13px; margin: -8px 0 14px; text-align: center; }
+.transfer-source { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; display: grid; gap: 3px; margin-bottom: 14px; padding: 12px; }
+.transfer-label { color: rgba(255,255,255,.65); font-size: 12px; }
+.transfer-amount-row { align-items: center; display: flex; gap: 8px; }
+.transfer-amount-row input { flex: 1; }
+.transfer-error { color: #fca5a5; display: block; min-height: 18px; }
+.transfer-preview { background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.2); border-radius: 8px; margin-top: 14px; padding: 12px; }
+.transfer-preview-row { align-items: center; display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.transfer-preview-row span:last-child { text-align: right; }
+.transfer-preview-row small { color: #bae6fd; display: block; font-size: 11px; }
 
 /* Form layout */
 #addDueForm label {
@@ -472,4 +511,9 @@ input {
   .modal-content {
     max-width: 95%;
   }
+
+  .remaining-budget-item { align-items: flex-start; flex-direction: column; }
+  .budget-transfer-button { width: 100%; }
+  .transfer-preview-row { align-items: flex-start; flex-direction: column; }
+  .transfer-preview-row span:last-child { text-align: left; }
 }

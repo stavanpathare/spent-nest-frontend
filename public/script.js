@@ -130,6 +130,7 @@ function loadDashboard() {
   getBudgets();
   getRemainingByCategory();
   getRemainingBudget();
+  loadBudgetTransferHistory();
   fetchSavings();
   setupSavingsListeners();
   getSavingsHistory();
@@ -1008,10 +1009,17 @@ async function getRemainingByCategory() {
       else if (usedPercent >= 60) alertMsg = "<span style='color:orange'>🟠 60%+ used</span>";
 
       const div = document.createElement("div");
-      div.innerHTML = `
-        <strong>${budget.category}</strong>:
-        ₹${remaining.toFixed(2)} left ${alertMsg}
-      `;
+      div.className = "remaining-budget-item";
+      div.innerHTML = `<div><strong>${budget.category}</strong>: ₹${remaining.toFixed(2)} left ${alertMsg}</div>`;
+      if (remaining > 0) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "budget-transfer-button";
+        button.textContent = "Move Remaining Budget";
+        button.setAttribute("aria-label", `Move remaining budget from ${budget.category}`);
+        button.addEventListener("click", () => openBudgetTransferModal(budget, monthlyBudgets));
+        div.appendChild(button);
+      }
       display.appendChild(div);
     });
 
@@ -1019,6 +1027,166 @@ async function getRemainingByCategory() {
     console.error("Error in category budget tracker:", err);
   }
 }
+
+let budgetTransferState = null;
+
+function formatCurrency(value) {
+  return `₹${Number(value).toFixed(2)}`;
+}
+
+function openBudgetTransferModal(sourceBudget, budgets) {
+  const destinations = budgets.filter((budget) => budget._id !== sourceBudget._id);
+  if (!destinations.length) {
+    notifyInfo("Add another budget category before moving money");
+    return;
+  }
+
+  budgetTransferState = { sourceBudget, budgets };
+  document.getElementById("transferSourceCategory").textContent = sourceBudget.category;
+  document.getElementById("transferSourceAvailable").textContent = `Available: ${formatCurrency(sourceBudget.remainingAmount)}`;
+  document.getElementById("transferAmount").value = "";
+  document.getElementById("transferAmount").max = sourceBudget.remainingAmount;
+  document.getElementById("transferAmountError").textContent = "";
+
+  const destination = document.getElementById("transferDestination");
+  destination.innerHTML = destinations.map((budget) =>
+    `<option value="${budget._id}">${budget.category}</option>`
+  ).join("");
+  document.getElementById("budgetTransferModal").classList.add("open");
+  document.getElementById("budgetTransferModal").setAttribute("aria-hidden", "false");
+  updateTransferPreview();
+  document.getElementById("transferAmount").focus();
+}
+
+function closeBudgetTransferModal() {
+  const modal = document.getElementById("budgetTransferModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  budgetTransferState = null;
+}
+
+function useAllTransferAmount() {
+  if (!budgetTransferState) return;
+  document.getElementById("transferAmount").value = Number(budgetTransferState.sourceBudget.remainingAmount).toFixed(2);
+  updateTransferPreview();
+}
+
+function updateTransferPreview() {
+  if (!budgetTransferState) return;
+  const amount = Number(document.getElementById("transferAmount").value) || 0;
+  const destinationId = document.getElementById("transferDestination").value;
+  const destination = budgetTransferState.budgets.find((budget) => budget._id === destinationId);
+  const source = budgetTransferState.sourceBudget;
+  const preview = document.getElementById("transferPreview");
+  if (!destination) {
+    preview.innerHTML = "";
+    return;
+  }
+  preview.innerHTML = `
+    <strong>Transfer Preview</strong>
+    <div class="transfer-preview-row"><span>${source.category}</span><span>${formatCurrency(source.amount)} &rarr; ${formatCurrency(source.amount - amount)}<small>- ${formatCurrency(amount)}</small></span></div>
+    <div class="transfer-preview-row"><span>${destination.category}</span><span>${formatCurrency(destination.amount)} &rarr; ${formatCurrency(destination.amount + amount)}<small>+ ${formatCurrency(amount)}</small></span></div>
+  `;
+}
+
+async function submitBudgetTransfer(event) {
+  event.preventDefault();
+  if (!budgetTransferState) return;
+
+  const amount = Number(document.getElementById("transferAmount").value);
+  const source = budgetTransferState.sourceBudget;
+  const destinationId = document.getElementById("transferDestination").value;
+  const error = document.getElementById("transferAmountError");
+  if (!Number.isFinite(amount) || amount <= 0 || amount > Number(source.remainingAmount)) {
+    error.textContent = `Enter an amount from ₹0.01 to ${formatCurrency(source.remainingAmount)}.`;
+    return;
+  }
+  if (!destinationId || destinationId === source._id) {
+    notifyError("Choose a different destination category");
+    return;
+  }
+
+  const submitButton = document.getElementById("transferSubmitButton");
+  submitButton.disabled = true;
+  submitButton.textContent = "Moving...";
+  try {
+    const response = await fetch(`${backendURL}/api/budgets/transfer`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: JSON.stringify({
+        fromCategoryId: source._id,
+        toCategoryId: destinationId,
+        amount,
+      }),
+    });
+    const data = await response.json();
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+      notifyError("Your session has expired. Please sign in again.");
+      setTimeout(() => { window.location.href = "index.html"; }, 700);
+      return;
+    }
+    if (response.status === 503) {
+      throw new Error("Budget service is temporarily unavailable. Please try again.");
+    }
+    if (!response.ok) throw new Error(data.message || "Unable to move budget");
+    closeBudgetTransferModal();
+    notifySuccess("Budget moved successfully");
+    getBudgets();
+    getRemainingBudget();
+    getRemainingByCategory();
+    loadBudgetTransferHistory();
+  } catch (transferError) {
+    error.textContent = transferError.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Move Budget";
+  }
+}
+
+async function loadBudgetTransferHistory() {
+  const display = document.getElementById("budgetTransferHistory");
+  const userId = localStorage.getItem("userId");
+  if (!display || !userId) return;
+  try {
+    const response = await fetch(`${backendURL}/api/budgets/transfers/${userId}`, {
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    });
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+      display.innerHTML = "<p class='transfer-muted'>Your session has expired. Please sign in again.</p>";
+      return;
+    }
+    const transfers = await response.json();
+    display.innerHTML = transfers.length ? transfers.map((transfer) => `
+      <div class="budget-history-item">
+        <strong>Budget Transfer</strong>
+        <span>${formatCurrency(transfer.amount)} moved from ${transfer.sourceCategory} to ${transfer.destinationCategory}</span>
+        <small>${new Date(transfer.createdAt).toLocaleString()}</small>
+      </div>
+    `).join("") : "<p class='transfer-muted'>No budget activity yet.</p>";
+  } catch (error) {
+    display.innerHTML = "<p class='transfer-muted'>Budget activity unavailable.</p>";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("budgetTransferForm")?.addEventListener("submit", submitBudgetTransfer);
+  document.getElementById("transferAmount")?.addEventListener("input", updateTransferPreview);
+  document.getElementById("transferDestination")?.addEventListener("change", updateTransferPreview);
+  document.getElementById("budgetTransferModal")?.addEventListener("click", (event) => {
+    if (event.target.id === "budgetTransferModal") closeBudgetTransferModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeBudgetTransferModal();
+  });
+});
 
 
 /* -------------------------
