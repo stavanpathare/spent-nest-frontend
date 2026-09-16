@@ -1,3 +1,13 @@
+const SN_CHART = {
+  plum: "#542A52",
+  plumDeep: "#2A1629",
+  peach: "#FFB39A",
+  text: "#F8F5F4",
+  muted: "#A99FA8",
+  grid: "rgba(255,255,255,0.08)",
+  palette: ["#FFB39A", "#542A52", "#C77B83", "#8D5B87", "#E7A38F", "#735070", "#B98C9F", "#3B263B"],
+};
+
 // ========== INIT ========== //
 document.addEventListener("DOMContentLoaded", () => {
   // drawBudgetCategoryPieChart();
@@ -85,17 +95,6 @@ async function drawBudgetCategoryDonutChart() {
     const labels = currentMonthBudgets.map((b) => b.category);
     const data = currentMonthBudgets.map((b) => parseFloat(b.amount));
 
-    const softColors = [
-      "#4E79A7", // Blue – Food
-      "#F28E2B", // Orange – Travel
-      "#E15759", // Red – Shopping
-      "#76B7B2", // Teal – Health
-      "#59A14F", // Green – Bills
-      "#EDC948", // Yellow – Entertainment
-      "#B07AA1", // Purple – Education
-      "#FF9DA7", // Pink – Misc
-    ];
-
     const ctx = document.getElementById("budgetPieChart").getContext("2d");
     new Chart(ctx, {
       type: "doughnut", // 🔁 changed from "pie" to "doughnut"
@@ -105,8 +104,9 @@ async function drawBudgetCategoryDonutChart() {
           {
             label: "Budget by Category",
             data,
-            backgroundColor: softColors.slice(0, labels.length),
-            borderWidth: 1,
+            backgroundColor: SN_CHART.palette.slice(0, labels.length),
+            borderColor: SN_CHART.plumDeep,
+            borderWidth: 2,
           },
         ],
       },
@@ -118,7 +118,7 @@ async function drawBudgetCategoryDonutChart() {
           legend: {
             position: "bottom",
             labels: {
-              color: "#fff",
+              color: SN_CHART.text,
               font: {
                 size: 13,
                 weight: "bold",
@@ -128,7 +128,7 @@ async function drawBudgetCategoryDonutChart() {
           title: {
             display: true,
             text: "Budget Allocation (Donut)",
-            color: "#fff",
+            color: SN_CHART.text,
             padding: 10,
           },
         },
@@ -186,12 +186,12 @@ async function drawSavingsVsBudgetChart() {
           {
             label: "Budget",
             data: budgetValues,
-            backgroundColor: "#3b82f6",
+            backgroundColor: SN_CHART.plum,
           },
           {
             label: "Savings",
             data: savingsValues,
-            backgroundColor: "#10b981",
+            backgroundColor: SN_CHART.peach,
           },
         ],
       },
@@ -201,29 +201,31 @@ async function drawSavingsVsBudgetChart() {
         plugins: {
           legend: {
             labels: {
-              color: "#fff",
+              color: SN_CHART.text,
               font: { size: 14, weight: "bold" },
             },
           },
           title: {
             display: true,
             text: "Budget vs Savings (Monthly)",
-            color: "#fff",
+            color: SN_CHART.text,
           },
         },
         scales: {
           x: {
             ticks: {
-              color: "#fff",
+              color: SN_CHART.muted,
               font: { size: 12 },
             },
+            grid: { color: SN_CHART.grid },
           },
           y: {
             beginAtZero: true,
             ticks: {
-              color: "#fff",
+              color: SN_CHART.muted,
               font: { size: 12 },
             },
+            grid: { color: SN_CHART.grid },
           },
         },
       },
@@ -270,8 +272,10 @@ async function drawMonthlyExpensesLineChart() {
             label: "Total Expenses",
             data: values,
             fill: false,
-            borderColor: "#f59e0b", // soft red
-            backgroundColor: "#f59e0b",
+            borderColor: SN_CHART.peach,
+            backgroundColor: "rgba(255,179,154,0.18)",
+            pointBackgroundColor: SN_CHART.peach,
+            pointBorderColor: SN_CHART.plumDeep,
             tension: 0.3,
           },
         ],
@@ -281,23 +285,25 @@ async function drawMonthlyExpensesLineChart() {
         plugins: {
           legend: {
             labels: {
-              color: "#fff",
+              color: SN_CHART.text,
               font: { size: 14 },
             },
           },
           title: {
             display: true,
             text: "Monthly Expense Trend",
-            color: "#fff",
+            color: SN_CHART.text,
           },
         },
         scales: {
           x: {
-            ticks: { color: "#fff" },
+            ticks: { color: SN_CHART.muted },
+            grid: { color: SN_CHART.grid },
           },
           y: {
             beginAtZero: true,
-            ticks: { color: "#fff" },
+            ticks: { color: SN_CHART.muted },
+            grid: { color: SN_CHART.grid },
           },
         },
       },
@@ -343,17 +349,9 @@ async function drawExpensesByCategoryPieChart() {
           {
             label: "₹ Spent",
             data,
-            backgroundColor: [
-              "#ef4444", // red
-              "#3b82f6", // blue
-              "#22c55e", // green
-              "#eab308", // yellow
-              "#a855f7", // purple
-              "#f97316", // orange
-              "#14b8a6", // teal
-            ],
-            borderColor: "#fff",
-            borderWidth: 1,
+            backgroundColor: SN_CHART.palette.slice(0, labels.length),
+            borderColor: SN_CHART.plumDeep,
+            borderWidth: 2,
           },
         ],
       },
@@ -363,14 +361,14 @@ async function drawExpensesByCategoryPieChart() {
           legend: {
             position: "bottom",
             labels: {
-              color: "#fff",
+              color: SN_CHART.text,
               font: { size: 14 },
             },
           },
           title: {
             display: true,
             text: "Expenses by Category (Pie Chart)",
-            color: "#38bdf8",
+            color: SN_CHART.peach,
             font: { size: 18 },
           },
         },

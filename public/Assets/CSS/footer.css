@@ -1,42 +1,4 @@
-/* ===== Responsive Footer ===== */
-footer {
-  color: #ffffff;
-  text-align: center;
-  padding: 2rem 1rem;
-  margin-top: 4rem;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-footer p {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.stavan-labs {
-  color: #ffffff;
-  text-decoration: none;
-}
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  footer {
-    padding: 1.5rem 1rem;
-    margin-top: 3rem;
-  }
-
-  footer p {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 480px) {
-  footer {
-    padding: 1rem 0.8rem;
-    margin-top: 2rem;
-  }
-
-  footer p {
-    font-size: 0.75rem;
-  }
-}
+footer { box-sizing: border-box; color: var(--sn-muted, #a99fa8); margin-top: 4rem; padding: 2rem 1rem; text-align: center; width: 100%; }
+footer p { font-size: 0.8rem; margin: 0; }
+.stavan-labs { color: var(--sn-peach, #ffb39a); text-decoration: none; }
+@media (max-width: 480px) { footer { margin-top: 2rem; padding: 1rem .8rem; } footer p { font-size: .75rem; } }

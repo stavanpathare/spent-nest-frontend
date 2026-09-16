@@ -4,47 +4,72 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Spent Nest | Login</title>
-    <link rel="stylesheet" href="Assets/CSS/signin.css" />
+    <link rel="stylesheet" href="Assets/CSS/signin.css?v=3" />
     <link rel="icon" type="icon/png" href="Assets/Icon/login.png" />
     <meta name="google-site-verification" content="9_nOr5y5CvRz-y7twcodir-OPyQe12frFcE5rvMQld0" />
   </head>
   <body>
-    <div class="main">
+    <main class="main" id="container">
+      <section class="auth-intro" aria-labelledby="auth-title">
+        <a class="auth-brand" href="home.html" aria-label="SpentNest home">
+          <img src="Assets/Icon/logo.png" alt="" />
+          <span>Spent Nest</span>
+        </a>
+        <div class="intro-copy">
+          <p class="eyebrow">YOUR MONEY, MADE SIMPLE</p>
+          <h1 id="auth-title">A calmer way to understand your money.</h1>
+          <p>Track spending, shape your budget, and make better financial decisions from one focused workspace.</p>
+        </div>
+        <div class="intro-stat" aria-hidden="true">
+          <span class="stat-mark">₹</span>
+          <span><strong>Spend with intention</strong><small>Every small insight adds up.</small></span>
+        </div>
+      </section>
+
       <input type="checkbox" id="chk" aria-hidden="true" />
 
       <!-- SIGN UP FORM -->
       <div class="signup">
         <form onsubmit="event.preventDefault(); signup();">
-          <label for="chk" aria-hidden="true">Sign Up</label>
-          <input type="text" id="name" placeholder="User name" required />
-          <input type="email" id="signupEmail" placeholder="Email" required />
+          <p class="form-kicker">Create your account</p>
+          <label class="form-title" for="chk">Sign Up</label>
+          <p class="form-subtitle">Start building a clearer financial picture.</p>
+          <label class="field-label" for="name">User name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+          <label class="field-label" for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required />
+          <label class="field-label" for="signupPassword">Password</label>
           <input
             type="password"
             id="signupPassword"
             placeholder="Password"
             required
           />
-          <button type="submit" id="signUp" >Sign Up</button>
+          <button type="submit" id="signUp">Create account</button>
+          <p class="form-switch">Already a member? <label for="chk">Log in</label></p>
         </form>
       </div>
 
       <!-- LOGIN FORM -->
       <div class="login">
         <form onsubmit="event.preventDefault(); login();">
-          <label for="chk" aria-hidden="true">Login</label>
-          <input type="email" id="email" placeholder="Email" required />
-            <input
+          <p class="form-kicker">Welcome back</p>
+          <label class="form-title" for="chk">Login</label>
+          <p class="form-subtitle">Your financial overview is waiting for you.</p>
+          <label class="field-label" for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+          <label class="field-label" for="password">Password</label>
+          <input
             type="password"
             id="password"
             placeholder="Password"
             required
-          /> 
-
-          
+          />
           <button type="submit" id="signIn">Login</button>
+          <p class="form-switch">New to SpentNest? <label for="chk">Create an account</label></p>
         </form>
       </div>
-    </div>
+    </main>
 
 
     <script src="script.js"></script>
