@@ -51,8 +51,9 @@
 .app-page .home-navbar,
 .navbar {
   align-items: center;
-  background: rgba(26, 18, 27, 0.78);
-  border-bottom: 1px solid var(--sn-border);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(84, 42, 82, 0.12);
+  box-shadow: 0 10px 30px rgba(42, 22, 41, 0.08);
   box-sizing: border-box;
   display: flex;
   gap: 24px;
@@ -76,11 +77,26 @@
   text-decoration: none;
 }
 
-.brand img { border-radius: 8px; height: 30px; object-fit: contain; width: 30px; }
+.brand img {
+  border-radius: 10px;
+  display: block;
+  height: auto;
+  max-height: 52px;
+  max-width: 180px;
+  object-fit: contain;
+  width: auto;
+}
 .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
-.nav-links a { border-radius: 10px; color: var(--sn-muted); font-size: 0.9rem; padding: 8px 13px; text-decoration: none; transition: 200ms ease; }
-.nav-links a:hover { background: rgba(255, 255, 255, 0.05); color: var(--sn-text); }
-.nav-links a.active { background: rgba(84, 42, 82, 0.48); border: 1px solid rgba(255, 179, 154, 0.16); color: var(--sn-peach); }
+.nav-links a {
+  border-radius: 10px;
+  color: #4a2b3e;
+  font-size: 0.9rem;
+  padding: 8px 13px;
+  text-decoration: none;
+  transition: 200ms ease;
+}
+.nav-links a:hover { background: rgba(84, 42, 82, 0.06); color: #2a1629; }
+.nav-links a.active { background: rgba(84, 42, 82, 0.08); border: 1px solid rgba(84, 42, 82, 0.12); color: #2a1629; }
 
 .app-page h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -0.02em; margin: 42px auto 18px; max-width: 1200px; padding: 0 24px; }
 .app-page h2, .app-page h3 { color: var(--sn-text); }
@@ -153,5 +169,5 @@ footer { color: var(--sn-muted); text-align: center; }
 footer p { font-size: 0.8rem; }
 .stavan-labs { color: var(--sn-peach); text-decoration: none; }
 
-@media (max-width: 800px) { .app-page .home-navbar, .navbar { align-items: flex-start; flex-direction: column; gap: 10px; } .app-page h1 { margin-top: 30px; } }
-@media (max-width: 520px) { .nav-links { gap: 3px; width: 100%; } .nav-links a { font-size: 0.82rem; padding: 8px 9px; } .app-page h1 { font-size: 1.75rem; padding: 0 16px; } .app-page .card { border-radius: 16px; padding: 18px; } #toastContainer { left: 16px; right: 16px; top: 16px; } .toast { min-width: 0; } .modal-actions { flex-direction: column-reverse; } }
+@media (max-width: 800px) { .app-page .home-navbar, .navbar { align-items: flex-start; flex-direction: column; gap: 10px; } .app-page h1 { margin-top: 30px; } .brand img { max-width: clamp(100px, 35vw, 150px); } }
+@media (max-width: 520px) { .nav-links { gap: 3px; width: 100%; } .nav-links a { font-size: 0.82rem; padding: 8px 9px; } .app-page h1 { font-size: 1.75rem; padding: 0 16px; } .app-page .card { border-radius: 16px; padding: 18px; } #toastContainer { left: 16px; right: 16px; top: 16px; } .toast { min-width: 0; } .modal-actions { flex-direction: column-reverse; } .brand img { max-width: clamp(88px, 42vw, 130px); } }
