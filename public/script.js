@@ -105,6 +105,10 @@ window.addEventListener("pageshow", () => {
     loadDashboard();
   }
 
+  if (currentPage === "home.html") {
+    loadHomeBudgetTotal();
+  }
+
   if (currentPage === "ai.html") {
     loadPrediction();
     loadRecommendations();
@@ -141,6 +145,32 @@ function loadDashboard() {
   loadSavingsChallenge();
   if (typeof loadQuote === "function") loadQuote();
   loadSummaryCard();
+}
+
+async function loadHomeBudgetTotal() {
+  const userId = localStorage.getItem("userId");
+  const amountDisplay = document.querySelector(".preview-amount");
+  if (!userId || !amountDisplay) return;
+
+  const currentMonth = new Date().toISOString().slice(0, 7);
+
+  try {
+    const response = await fetch(`${backendURL}/api/budgets/${userId}`);
+    if (!response.ok) return;
+
+    const budgets = await response.json();
+    if (!Array.isArray(budgets)) return;
+
+    const total = budgets
+      .filter((budget) => budget.month === currentMonth)
+      .reduce((sum, budget) => sum + (Number(budget.amount) || 0), 0);
+
+    amountDisplay.textContent = `₹${new Intl.NumberFormat("en-IN", {
+      maximumFractionDigits: 2,
+    }).format(total)}`;
+  } catch (error) {
+    console.error("Home budget total load failed:", error);
+  }
 }
 
 /* -------------------------
@@ -638,9 +668,9 @@ async function getSavingsHistory() {
         year: "numeric",
       });
 
-      div.className = "bg-white bg-opacity-10 p-2 rounded mb-2";
+      div.className = "savings-history-item bg-white bg-opacity-10 p-2 rounded mb-2";
       div.innerHTML = `
-        <strong>${label}</strong>: Goal ₹${entry.goal}, Saved ₹${entry.saved}
+        <span class="savings-history-details"><strong>${label}</strong>: Goal ₹${entry.goal}, Saved ₹${entry.saved}</span>
         <button onclick="deleteSaving('${entry._id}')">Delete</button>
       `;
 

@@ -21,6 +21,9 @@ body { background: var(--sn-bg); color: var(--sn-text); margin: 0; }
 .budget-history-item { border-bottom: 1px solid var(--sn-border); display: grid; gap: 4px; padding: 12px 0; }
 .budget-history-item strong { color: var(--sn-peach); font-size: 0.84rem; }
 .budget-history-item span, .budget-history-item small, .transfer-muted { color: var(--sn-muted); font-size: 0.78rem; }
+.savings-history-item { align-items: center; border-bottom: 1px solid var(--sn-border); display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) auto; padding: 13px 0; }
+.savings-history-details { min-width: 0; }
+.savings-history-item button { justify-self: end; width: auto; }
 .progress-bar-container { background: rgba(255, 255, 255, 0.08); border-radius: 999px; height: 10px; margin-top: 15px; overflow: hidden; }
 .progress-bar { background: linear-gradient(90deg, var(--sn-plum), var(--sn-peach)); border-radius: inherit; height: 100%; transition: width 300ms ease; }
 #savingsValue { color: var(--sn-peach); display: block; font-weight: 600; margin-top: -2px; }
@@ -54,4 +57,4 @@ body { background: var(--sn-bg); color: var(--sn-text); margin: 0; }
 .chart-container canvas { max-height: 400px; }
 .quote-card { background: var(--sn-glass-strong); border: 1px solid var(--sn-border); border-radius: var(--sn-radius-lg); margin: 20px; padding: 18px; }
 @media (max-width: 800px) { .container, .cards-container { grid-template-columns: 1fr; padding-left: 16px; padding-right: 16px; } .summary-card { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .summary-card, .dues-overview { grid-template-columns: 1fr; } .remaining-budget-item, .due-item { align-items: flex-start; flex-direction: column; } .budget-transfer-button, .due-item .actions { width: 100%; } .due-item .actions button { flex: 1; } .transfer-preview-row { align-items: flex-start; flex-direction: column; } .transfer-preview-row span:last-child { text-align: left; } }
+@media (max-width: 520px) { .summary-card, .dues-overview { grid-template-columns: 1fr; } .remaining-budget-item, .due-item { align-items: flex-start; flex-direction: column; } .budget-transfer-button, .due-item .actions { width: 100%; } .due-item .actions button { flex: 1; } .savings-history-item { align-items: start; grid-template-columns: 1fr; } .savings-history-item button { justify-self: end; } .transfer-preview-row { align-items: flex-start; flex-direction: column; } .transfer-preview-row span:last-child { text-align: left; } }
