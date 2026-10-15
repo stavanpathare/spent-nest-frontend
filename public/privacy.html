@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpentNest | Privacy Policy</title>
+    <meta
+      name="description"
+      content="Privacy Policy for SpentNest, including data handling, AI features, and storage practices."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="Assets/CSS/footer.css" />
+    <link rel="stylesheet" href="Assets/CSS/app.css" />
+    <link rel="icon" type="image/png" href="Assets/Icon/logo.png" />
+    <style>
+      body {
+        margin: 0;
+        background: #120d14;
+        color: #f8f5f4;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .legal-shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px 24px;
+      }
+
+      .legal-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+        padding: clamp(20px, 3vw, 40px);
+      }
+
+      .legal-kicker {
+        color: #ffb39a;
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
+        margin: 0 0 12px;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.2;
+      }
+
+      .legal-meta {
+        color: #a99fa8;
+        font-size: 0.9rem;
+        margin-top: 10px;
+      }
+
+      .legal-section {
+        margin-top: 1.75rem;
+      }
+
+      .legal-section h2 {
+        font-size: 1.12rem;
+        margin: 0 0 10px;
+        color: #f8f5f4;
+      }
+
+      .legal-section p,
+      .legal-section li {
+        color: #d9d2d7;
+        line-height: 1.75;
+      }
+
+      .legal-section ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      .legal-section a {
+        color: #ffb39a;
+      }
+
+      .legal-section strong {
+        color: #f8f5f4;
+      }
+
+      .contact-box {
+        background: rgba(255, 179, 154, 0.06);
+        border: 1px solid rgba(255, 179, 154, 0.18);
+        border-radius: 18px;
+        padding: 20px;
+        margin-top: 1rem;
+      }
+
+      @media (max-width: 640px) {
+        .legal-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar home-navbar">
+      <a class="brand" href="home.html" aria-label="SpentNest home">
+        <img src="Assets/Icon/name.png" alt="SpentNest" />
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="home.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="dues.html">Dues</a>
+        <a href="graph.html">Graph</a>
+        <a href="ai.html">AI</a>
+      </nav>
+    </header>
+
+    <div class="legal-shell">
+      <div class="legal-card">
+        <p class="legal-kicker">Privacy</p>
+        <h1>Privacy Policy</h1>
+        <p class="legal-meta">Effective date: October 15, 2026 • Last updated: October 15, 2026</p>
+
+        <section class="legal-section">
+          <h2>1. Introduction</h2>
+          <p>
+            This Privacy Policy explains how SpentNest handles information that is collected, stored, or processed
+            while you use the application. SpentNest is a personal finance tracking application used to manage
+            spending, budgets, income, savings, dues, and related financial activities. We aim to be transparent
+            about the types of information we process and the ways it may be used.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Information collected or provided by users</h2>
+          <p>
+            The application may process information you directly provide when you sign up or use the service,
+            including:
+          </p>
+          <ul>
+            <li>account information such as your name, email address, and password;</li>
+            <li>financial data such as income amounts, expense entries, categories, budget limits, savings goals, and due records;</li>
+            <li>dates, descriptions, notes, and other metadata associated with your records;</li>
+            <li>AI-related prompts or financial data you submit for analysis or recommendations.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Account information and authentication data</h2>
+          <p>
+            User accounts are created with a name, email, and password. The frontend stores a session token in
+            browser local storage to keep the user signed in across browser sessions. The backend uses authentication
+            mechanisms for protected routes and API calls, including JWT-based authentication as described in this
+            project’s documentation. This means account authentication depends on credentials and tokens that are
+            stored and transmitted as part of normal login and session behavior.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Financial information</h2>
+          <p>
+            SpentNest stores and processes personal financial data needed for budgeting and tracking, such as:
+          </p>
+          <ul>
+            <li>income records and monthly income data;</li>
+            <li>expense records, descriptions, dates, categories, and amounts;</li>
+            <li>monthly budget targets and category-based budget data;</li>
+            <li>savings goals and saved amounts for selected months;</li>
+            <li>dues, borrow/lend records, persons involved, and related notes.</li>
+          </ul>
+          <p>
+            This information is used to display summaries, charts, and recommendations in the app. Because the
+            product is a personal finance tracker, this data is inherently sensitive and should be treated as such.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. AI prompts, submitted information, and generated responses</h2>
+          <p>
+            The AI features of SpentNest may send user-related financial information to backend endpoints for analysis,
+            predictions, budget recommendations, and challenge generation. The frontend calls backend AI APIs for
+            endpoints such as expense prediction, recommendations, auto-budget suggestions, and savings challenges.
+            These requests may include user-specific data that has been stored in the system or derived from the user’s
+            financial records.
+          </p>
+          <p>
+            The exact data sent to the AI provider depends on the backend implementation and the service it uses.
+            You should assume that AI processing may involve the information the user has submitted for analysis, and
+            that generated responses may be based on that information.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. How information is used</h2>
+          <p>
+            SpentNest uses user information to provide the following core functions:
+          </p>
+          <ul>
+            <li>authenticate and manage user accounts;</li>
+            <li>display dashboards, summaries, and chart data;</li>
+            <li>track expenses, budgets, incomes, savings, and dues;</li>
+            <li>provide AI-generated summaries, recommendations, and planning support;</li>
+            <li>improve app reliability, troubleshooting, and overall service maintenance.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Database storage and data processing</h2>
+          <p>
+            According to the project documentation and implementation, the application stores data in a backend database
+            with MongoDB and uses Express.js-based APIs. User authentication and finance records are persisted for use
+            in the application. Some data may also be cached or temporarily stored in browser local storage for session
+            persistence and user experience.
+          </p>
+          <p>
+            The application does not provide a clear public self-service deletion workflow in the frontend, and the
+            project does not appear to include a verified bulk deletion mechanism for all personal data. If a user
+            needs account or data deletion, they should contact the developer through the public website information
+            provided in this policy.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>8. Third-party APIs and service providers</h2>
+          <p>
+            SpentNest relies on backend services and may use third-party infrastructure for hosting, database access,
+            authentication, and AI processing. These technologies may involve transmission of account data and user
+            financial information to external providers in order to perform the service features. We do not control
+            how those providers handle data outside our application, and their own terms and privacy practices will
+            apply to that processing.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>9. AI provider data handling</h2>
+          <p>
+            The AI features in this application are powered through backend endpoints connected to external AI services.
+            When prompts or user financial data are sent to an AI provider, relevant information may be processed by that
+            provider under its own data handling, retention, and security policies. The product itself does not provide
+            a guarantee that user data is never processed by external providers, nor does it guarantee a specific retention
+            period. The user should review the provider’s disclosures if they are concerned about AI data handling.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>10. Cookies, local storage, session handling, and authentication tokens</h2>
+          <p>
+            This application uses browser local storage to keep a session token and user identifiers available to the
+            frontend, including values such as the login token and user ID. This is used to keep the user signed in and
+            to identify the logged-in account for API requests. The application may also rely on browser storage to
+            preserve state or temporary UI data. It does not appear to use a separate cookie-based session management
+            system in the current frontend implementation, but browser storage still persists data locally on the device.
+          </p>
+          <p>
+            Users should treat local browser storage as an accessible medium on the device and protect their device and
+            browser environment accordingly. Clearing browser data may impact login persistence and stored application state.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>11. Data sharing and disclosure</h2>
+          <p>
+            SpentNest may share or disclose personal data when necessary to provide the service, maintain security,
+            comply with legal obligations, or respond to valid requests from authorities. We may also share data with
+            service providers that support hosting, storage, authentication, or AI processing. We do not claim that
+            data is never shared; it depends on the actual services and integrations in use.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>12. Data retention and deletion</h2>
+          <p>
+            Data retention periods depend on the system configuration, database behavior, and service provider policies.
+            The app stores user financial and account data to support tracking and account functionality. The frontend
+            does not obviously provide a complete public self-service deletion feature for all records, so account and
+            data deletion requests should be handled directly with the developer or operator where available.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>13. Data security practices and their limitations</h2>
+          <p>
+            Reasonable security measures are used to protect user data, including encrypted communication where the
+            deployment and service providers support it, password hashing in backend processes, and secure API access
+            patterns. However, no online service can guarantee absolute security. Users should use strong passwords,
+            protect devices, and remain aware that any stored data may be exposed to risk if credentials or devices are
+            compromised.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>14. User privacy rights and requests</h2>
+          <p>
+            Depending on the applicable jurisdiction and the service configuration, users may have rights relating to
+            access, correction, restriction, and deletion of personal information. If you would like to enquire about
+            your account data, review your records, or request assistance regarding privacy, please use the contact
+            details in this policy.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>15. Children’s privacy</h2>
+          <p>
+            The service is intended for general personal finance management and is not specifically designed for children.
+            If a child under the relevant age threshold uses the service, appropriate parental or guardian supervision
+            should be in place. We do not knowingly market the service to children as a primary audience.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>16. External links</h2>
+          <p>
+            SpentNest may include links to external websites such as the Stavan Labs website. These external links are
+            provided for your convenience and are not under our control. We are not responsible for the privacy or
+            security practices of external websites.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>17. Changes to this policy</h2>
+          <p>
+            This Privacy Policy may be updated from time to time to reflect changes in the service, applicable laws,
+            or operational requirements. Continued use of SpentNest after an update means you accept the updated policy.
+          </p>
+        </section>
+
+        <section class="legal-section" id="contact">
+          <h2>18. Contact information</h2>
+          <div class="contact-box">
+            <p><strong>Application:</strong> SpentNest</p>
+            <p><strong>Developer / Brand:</strong> Stavan Labs</p>
+            <p>
+              <strong>Website:</strong>
+              <a href="https://stavanlabs.is-a.dev" target="_blank" rel="noopener noreferrer">https://stavanlabs.is-a.dev</a>
+            </p>
+            <p>
+              If you have questions about SpentNest, this Privacy Policy, or related terms, please contact the
+              developer through the Stavan Labs website above.
+            </p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <h2>19. Effective date and last-updated date</h2>
+          <p>These privacy practices are effective as of October 15, 2026 and were last updated on October 15, 2026.</p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-legal-links" aria-label="Legal links">
+          <a href="terms.html">Terms</a>
+          <span class="footer-separator">|</span>
+          <a href="privacy.html">Policy</a>
+          <span class="footer-separator">|</span>
+          <a href="privacy.html#contact">Contact Us</a>
+        </div>
+      </div>
+      <p class="footer-credit">&copy; 2025 SpentNest by <a href="https://stavanlabs.is-a.dev" class="stavan-labs" target="_blank" rel="noopener noreferrer">Stavan Labs</a>. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
