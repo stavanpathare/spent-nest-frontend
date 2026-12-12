@@ -1,0 +1,267 @@
+.dues-page {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 0 24px 48px;
+}
+
+.dues-hero,
+.dues-section-heading {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dues-hero {
+  gap: 20px;
+  padding: 38px 0 24px;
+}
+
+.dues-hero h1 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  letter-spacing: -0.035em;
+  margin: 0;
+  padding: 0;
+}
+
+.dues-eyebrow {
+  color: var(--sn-peach) !important;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin: 0 0 8px;
+}
+
+.dues-intro,
+.dues-hint {
+  color: var(--sn-muted);
+  font-size: 0.84rem;
+  margin: 8px 0 0;
+}
+
+.dues-hero > button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.dues-panel.card {
+  padding: 28px;
+}
+
+.dues-section-heading {
+  gap: 16px;
+}
+
+.dues-section-heading h2 {
+  margin: 0;
+}
+
+.dues-hint {
+  margin: 0 0 2px;
+  text-align: right;
+}
+
+.dues-overview {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0 32px;
+}
+
+.dues-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--sn-border);
+  border-radius: 16px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.dues-card.receive {
+  border-left: 3px solid var(--sn-success);
+}
+
+.dues-card.owe {
+  border-left: 3px solid var(--sn-danger);
+}
+
+.dues-card p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.dues-card h3 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.dues-card.receive h3 {
+  color: var(--sn-success);
+}
+
+.dues-card.owe h3 {
+  color: var(--sn-danger);
+}
+
+.dues-activity {
+  border-top: 1px solid var(--sn-border);
+  padding-top: 24px;
+}
+
+.dues-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.due-item {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--sn-border);
+  border-radius: 14px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 18px;
+}
+
+.due-item.done {
+  opacity: 0.72;
+}
+
+.due-info {
+  min-width: 0;
+}
+
+.due-person-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.due-person {
+  font-size: 1rem !important;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.due-status {
+  background: rgba(155, 216, 176, 0.1);
+  border: 1px solid rgba(155, 216, 176, 0.22);
+  border-radius: 999px;
+  color: var(--sn-success);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 4px 9px;
+}
+
+.due-item.pending .due-status {
+  background: rgba(255, 179, 154, 0.1);
+  border-color: rgba(255, 179, 154, 0.22);
+  color: var(--sn-peach);
+}
+
+.due-summary {
+  color: var(--sn-text) !important;
+  font-size: 0.83rem;
+  margin: 7px 0 0;
+}
+
+.due-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 14px;
+}
+
+.due-date {
+  display: grid;
+  gap: 3px;
+}
+
+.due-date-label {
+  color: var(--sn-muted);
+  font-size: 0.68rem;
+}
+
+.due-date time {
+  color: var(--sn-text);
+  font-size: 0.76rem;
+}
+
+.due-notes {
+  border-left: 2px solid rgba(255, 179, 154, 0.45);
+  font-size: 0.78rem;
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
+  padding-left: 10px;
+}
+
+.due-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.due-actions button {
+  font-size: 0.74rem;
+  min-height: 36px;
+  padding: 8px 12px;
+  width: auto;
+}
+
+.due-actions .delete-btn {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--sn-border);
+  color: var(--sn-muted);
+}
+
+.dues-empty {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed var(--sn-border);
+  border-radius: 14px;
+  color: var(--sn-muted);
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .dues-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dues-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 30px;
+  }
+
+  .dues-panel.card {
+    padding: 20px;
+  }
+
+  .dues-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dues-hint {
+    text-align: left;
+  }
+
+  .due-item {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .due-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .dues-overview {
+    grid-template-columns: 1fr;
+  }
+}

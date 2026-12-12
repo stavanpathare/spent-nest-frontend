@@ -387,6 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function fetchDues() {
     try {
       const res = await fetch(`${backendURL}/api/dues/${userId}`);
+      if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
       const dues = await res.json();
       renderDues(dues);
     } catch (err) {
@@ -400,37 +401,114 @@ document.addEventListener("DOMContentLoaded", () => {
 
     duesList.innerHTML = "";
 
+    if (!dues.length) {
+      const emptyState = document.createElement("p");
+      emptyState.className = "dues-empty";
+      emptyState.textContent = "No dues yet. Add one to keep track of money lent or borrowed.";
+      duesList.appendChild(emptyState);
+    }
+
     dues.forEach((due) => {
       if (due.status === "PENDING") {
-        if (due.type === "LENT") receive += due.amount;
-        if (due.type === "BORROW") owe += due.amount;
+        if (due.type === "LENT") receive += Number(due.amount);
+        if (due.type === "BORROW") owe += Number(due.amount);
       }
 
-      const div = document.createElement("div");
-      div.className = `due-item ${due.status.toLowerCase()}`;
+      const item = document.createElement("article");
+      item.className = `due-item ${due.status === "DONE" ? "done" : "pending"}`;
 
-      div.innerHTML = `
-        <div class="info">
-          <strong>${due.personName}</strong>
-          <small>${due.type} • ₹${due.amount}</small>
-          <small>${due.notes}</small>
-        </div>
+      const info = document.createElement("div");
+      info.className = "due-info";
 
-        <div class="actions">
-          ${
-            due.status === "PENDING"
-              ? `<button class="done-btn" data-id="${due._id}">Done</button>`
-              : ""
-          }
-          <button class="delete-btn" data-id="${due._id}">Delete</button>
-        </div>
-      `;
+      const personRow = document.createElement("div");
+      personRow.className = "due-person-row";
 
-      duesList.appendChild(div);
+      const personName = document.createElement("h3");
+      personName.className = "due-person";
+      personName.textContent = due.personName;
+
+      const status = document.createElement("span");
+      status.className = "due-status";
+      status.textContent = due.status === "DONE" ? "Completed" : "Pending";
+      personRow.append(personName, status);
+
+      const summary = document.createElement("p");
+      summary.className = "due-summary";
+      const direction = due.type === "LENT" ? "You lent" : "You borrowed";
+      const amount = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+      }).format(Number(due.amount));
+      summary.textContent = `${direction} ${amount} · ${due.category}`;
+      info.append(personRow, summary);
+
+      const dates = document.createElement("div");
+      dates.className = "due-dates";
+      dates.append(
+        createDueDate("Created", due.createdAt),
+        createDueDate("Given", due.date)
+      );
+      if (due.expectedReturnDate) {
+        dates.append(createDueDate("Expected back", due.expectedReturnDate));
+      }
+      info.appendChild(dates);
+
+      if (due.notes) {
+        const notes = document.createElement("p");
+        notes.className = "due-notes";
+        notes.textContent = due.notes;
+        info.appendChild(notes);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "due-actions";
+
+      if (due.status === "PENDING") {
+        const doneButton = document.createElement("button");
+        doneButton.className = "done-btn";
+        doneButton.dataset.id = due._id;
+        doneButton.type = "button";
+        doneButton.textContent = "Mark done";
+        actions.appendChild(doneButton);
+      }
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete-btn";
+      deleteButton.dataset.id = due._id;
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete";
+      actions.appendChild(deleteButton);
+
+      item.append(info, actions);
+      duesList.appendChild(item);
     });
 
     totalReceive.textContent = `₹${receive}`;
     totalOwe.textContent = `₹${owe}`;
+  }
+
+  function createDueDate(label, value) {
+    const dateItem = document.createElement("span");
+    dateItem.className = "due-date";
+
+    const dateLabel = document.createElement("span");
+    dateLabel.className = "due-date-label";
+    dateLabel.textContent = label;
+
+    const dateValue = document.createElement("time");
+    const parsedDate = new Date(value);
+    if (value && !Number.isNaN(parsedDate.getTime())) {
+      dateValue.dateTime = parsedDate.toISOString();
+      dateValue.textContent = new Intl.DateTimeFormat("en-IN", {
+        dateStyle: "medium"
+      }).format(parsedDate);
+    } else {
+      dateValue.textContent = "Not available";
+    }
+
+    dateItem.append(dateLabel, dateValue);
+    return dateItem;
   }
 
   /* -------------------------

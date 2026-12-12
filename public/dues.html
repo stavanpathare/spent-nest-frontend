@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="Assets/CSS/dashboard.css" />
     <link rel="stylesheet" href="Assets/CSS/footer.css" />
     <link rel="stylesheet" href="Assets/CSS/app.css" />
+    <link rel="stylesheet" href="Assets/CSS/dues.css" />
     <link rel="icon" type="image/png" href="Assets/Icon/dues.png" />
     <meta
       http-equiv="Cache-Control"
@@ -32,8 +33,6 @@
         <a href="ai.html" >AI</a>
       </nav>
     </header>
-    <h1>Dues</h1>
-
 <!-- =====================
      ADD DUE MODAL
 ===================== -->
@@ -101,33 +100,50 @@
 </div>
 
 
-  <!-- ===================== -->
-<!-- DUES SECTION -->
-<!-- ===================== -->
-<div class="card">
-  <div class="dues-header">
-    <h2>Dues</h2>
-    <button id="add-due-btn">+ Add Due</button>
-  </div>
+  <main class="dues-page">
+    <section class="dues-hero" aria-labelledby="dues-page-title">
+      <div>
+        <p class="dues-eyebrow">DUE TRACKER</p>
+        <h1 id="dues-page-title">Dues</h1>
+        <p class="dues-intro">Keep track of money you have lent and borrowed.</p>
+      </div>
+      <button id="add-due-btn" type="button" aria-controls="dueModal">+ Add a due</button>
+    </section>
 
-  <!-- Dues Overview -->
-  <div class="dues-overview">
-    <div class="dues-card receive">
-      <p>You will receive</p>
-      <h3 id="total-receive">₹0</h3>
-    </div>
+    <section class="dues-panel card" aria-labelledby="dues-overview-title">
+      <div class="dues-section-heading">
+        <div>
+          <p class="dues-eyebrow">OVERVIEW</p>
+          <h2 id="dues-overview-title">Your balances</h2>
+        </div>
+        <p class="dues-hint">Only pending dues are included.</p>
+      </div>
 
-    <div class="dues-card owe">
-      <p>You owe</p>
-      <h3 id="total-owe">₹0</h3>
-    </div>
-  </div>
+      <div class="dues-overview">
+        <div class="dues-card receive">
+          <p>You will receive</p>
+          <h3 id="total-receive">₹0</h3>
+        </div>
+        <div class="dues-card owe">
+          <p>You owe</p>
+          <h3 id="total-owe">₹0</h3>
+        </div>
+      </div>
 
-  <!-- Dues List -->
-  <div id="dues-list">
-    <!-- Due items will be injected here -->
-  </div>
-</div>
+      <section class="dues-activity" aria-labelledby="dues-activity-title">
+        <div class="dues-section-heading">
+          <div>
+            <p class="dues-eyebrow">YOUR RECORDS</p>
+            <h2 id="dues-activity-title">Due activity</h2>
+          </div>
+          <p class="dues-hint">Sorted by given date</p>
+        </div>
+        <div id="dues-list" class="dues-list" aria-live="polite">
+          <p class="dues-empty">Loading your dues…</p>
+        </div>
+      </section>
+    </section>
+  </main>
 
 
 <script src="script.js"></script>
